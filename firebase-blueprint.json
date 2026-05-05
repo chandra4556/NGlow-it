@@ -1,0 +1,86 @@
+{
+  "entities": {
+    "customer": {
+      "title": "Customer",
+      "description": "Details of a solar customer lead",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "status": { "type": "string", "enum": ["New", "Quoted", "Survey", "Installation", "Completed"] },
+        "lastActivity": { "type": "string" },
+        "roofSize": { "type": "number" },
+        "electricityBill": { "type": "number" },
+        "propertyType": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "status"]
+    },
+    "inventoryItem": {
+      "title": "Inventory Item",
+      "description": "Solar equipment in stock",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string", "enum": ["Panel", "Inverter", "Battery", "Mount"] },
+        "brand": { "type": "string" },
+        "stock": { "type": "number" },
+        "minStock": { "type": "number" },
+        "price": { "type": "number" },
+        "unit": { "type": "string" }
+      },
+      "required": ["name", "category", "stock"]
+    },
+    "project": {
+      "title": "Project",
+      "description": "Solar installation project state",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "address": { "type": "string" },
+        "stage": { "type": "string", "enum": ["Survey", "Design", "Approval", "Installation", "Handover"] },
+        "technician": { "type": "string" },
+        "deadline": { "type": "string" },
+        "progress": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerId", "stage"]
+    },
+    "invoice": {
+      "title": "Invoice",
+      "description": "Payment records for customers",
+      "type": "object",
+      "properties": {
+        "invoiceNumber": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["Paid", "Pending", "Partial"] },
+        "date": { "type": "string" },
+        "type": { "type": "string" }
+      },
+      "required": ["invoiceNumber", "amount", "status"]
+    }
+  },
+  "firestore": {
+    "customers": {
+      "schema": "customer",
+      "description": "Customer leads and profiles"
+    },
+    "inventory": {
+      "schema": "inventoryItem",
+      "description": "Stock tracking for solar equipment"
+    },
+    "projects": {
+      "schema": "project",
+      "description": "Project installation lifecycle"
+    },
+    "invoices": {
+      "schema": "invoice",
+      "description": "Financial records and billing"
+    }
+  }
+}

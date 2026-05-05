@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-natural-bg: #F9FAF7;
+  --color-natural-text: #2D332A;
+  --color-natural-heading: #3A4D39;
+  --color-natural-border: #E8ECE0;
+  --color-natural-primary: #5A7D5A;
+  --color-natural-secondary: #D4A373;
+  --color-natural-accent: #F1F3EA;
+}
+
+@layer base {
+  body {
+    @apply bg-natural-bg text-natural-text antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+@media print {
+  /* Hide sidebar, top bar, and back buttons */
+  aside, header, nav, .sticky, button, .no-print {
+    display: none !important;
+  }
+  
+  /* Reset body padding/bg for print */
+  body, .flex-1, .overflow-auto, .max-w-7xl, .p-8 {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: white !important;
+    overflow: visible !important;
+  }
+
+  /* Target the quotation doc specifically */
+  #formal-quotation-doc {
+    width: 100% !important;
+    max-width: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
+
+/* Fallback for html2canvas to handle oklch colors used by Tailwind 4 */
+#formal-quotation-doc, 
+#formal-quotation-doc * {
+  --tw-bg-opacity: 1 !important;
+  --tw-text-opacity: 1 !important;
+  --tw-border-opacity: 1 !important;
+  
+  /* Kill oklch explicitly for screenshot area */
+  background-color: inherit;
+  color: inherit;
+  border-color: inherit;
+}
+
+#formal-quotation-doc {
+  background-color: #ffffff !important;
+  color: #111827 !important;
+}
+
+#formal-quotation-doc .bg-gray-50 { background-color: #f9fafb !important; }
+#formal-quotation-doc .bg-gray-100 { background-color: #f3f4f6 !important; }
+#formal-quotation-doc .text-gray-400 { color: #9ca3af !important; }
+#formal-quotation-doc .text-gray-500 { color: #6b7280 !important; }
+#formal-quotation-doc .border-gray-200 { border-color: #e5e7eb !important; }
+#formal-quotation-doc .border-gray-300 { border-color: #d1d5db !important; }
+#formal-quotation-doc .text-blue-600 { color: #2563eb !important; }
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;900&family=JetBrains+Mono:wght@400;700&display=swap');
+
